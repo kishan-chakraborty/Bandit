@@ -97,7 +97,7 @@ class AdversarialBasePolicy(BasePolicy):
         if np.isnan(self.probs).any():
             print("NaN detected")
 
-        return np.random.choice(self.n_arms, p=self.probs)
+        return int(self.rng.choice(self.n_arms, p=self.probs))
 
     def reset(self):
         "Reset the policy to the initial state."
